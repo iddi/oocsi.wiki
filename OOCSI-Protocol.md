@@ -79,7 +79,7 @@ Below is the `sendraw` variant, which allows to submit the data payload in a non
 The two commands will not have a direct response from server.
 
 
-## Subscribing to a channel ## 
+## Subscribing to a channel ##
 
 Clients can subscribe to a channel by using the `subscribe <CHANNEL NAME>` command. From that point on, the client will receive (in addition to other messages) all messages sent by others to the given channel. If the client has been already subscribed to this channel, the command has no effect:
 
