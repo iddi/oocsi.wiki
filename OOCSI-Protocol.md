@@ -78,6 +78,7 @@ Below is the `sendraw` variant, which allows to submit the data payload in a non
 
 
 ## Subscribing to a channel ## 
+
 Clients can subscribe to a channel by using the `subscribe <CHANNEL NAME>` command. From that point on, the client will receive (in addition to other messages) all messages sent by others to the given channel. If the client has been already subscribed to this channel, the command has no effect:
 
     Trying 100.100.100.100...
@@ -88,7 +89,8 @@ Clients can subscribe to a channel by using the `subscribe <CHANNEL NAME>` comma
     client: subscribe testchannel
 
 
-## Unsubscribing from a channel
+## Unsubscribing from a channel ##
+
 Clients can unsubscribe from a channel by using the `unsubscribe <CHANNEL NAME>` command. From that point on, the client will not receive anymore messages sent to the given channel. If the client has not been subscribed to this channel, the command has no effect:
 
     Trying 100.100.100.100...
@@ -124,6 +126,7 @@ All *connected clients* can be listed by using the `clients` command:
 
 
 ## Saying good-bye ##
+
 Use the `quit` command to quit the current session and end the connection to the OOCSI server. The server will internally remove the channel associated to the client handle and also close previously subscribed to channels if they remain empty after the client has left the server.
 
     Trying 100.100.100.100...
