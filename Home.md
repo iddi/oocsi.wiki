@@ -2,5 +2,6 @@ Welcome to the OOCSI wiki!
 
 So far you can look at different pages here:
 
- - [[the OOCSI protocol|oocsi-protocol]]
- - tbd.
+ - [[Running a local OOCSI server|running-an-oocsi-server]]
+ - [[Using the Java OOCSI client|using-the-java-oocsi-client]]
+ - [[OOCSI protocol|oocsi-protocol]]
