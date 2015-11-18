@@ -76,6 +76,7 @@ Below is the `sendraw` variant, which allows to submit the data payload in a non
     server: welcome clientA
     client: sendraw clientB dataisdataisdata:isdata=isdata
 
+The two commands will not have a direct response from server.
 
 ## Subscribing to a channel ## 
 
