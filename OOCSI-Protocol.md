@@ -16,7 +16,7 @@ The first step to establishing a connection from a client to an OOCSI server is 
 When sending the handle it is possible to also indicate the type of client and the mode of communication that the server should adhere to. Currently there are three different modes that differ in the style of the server messages towards the client.
 
 ### Java (default) ###
-Data payload of messages from the server will be sent as a Base64-encoded Java serialised *Map* object that can be deserialised easily by a Java client, but is rather opaque to other clients.
+Data payload of messages from the server will be sent as a Base64-encoded Java serialised *Map<String, Object>* object that can be deserialised easily by a Java client, but is rather opaque to other clients.
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -25,6 +25,9 @@ Data payload of messages from the server will be sent as a Base64-encoded Java s
     server: welcome clientA
     server: ...
     server: send clientA rO0ABXNyABFqYXZhLnV0aWwuSGFzaE1hcAUH2sHDFmDRAwACRgAKbG9hZEZhY3RvckkACXRocmVzaG9sZHhwP0AAAAAAAAx3CAAAABAAAAABdAAEZGF0YXQABDU1NTV4 1447851994643 clientB
+
+The last row indicates the specific message format for this communication mode.
+
 
 ### OSC/PureData/MaxMSP ###
 To start the session in this mode, append a semicolon character (';') to the client handle. Messages from the server will be sent in the format `<receiving client> data=<data as String> timestamp=<UNIX TIME> sender=<sending client>`.
@@ -37,6 +40,9 @@ To start the session in this mode, append a semicolon character (';') to the cli
     server: ...
     server: clientA data=5555  timestamp=1447852054913 sender=clientB;
 
+The last row indicates the specific message format for this communication mode.
+
+
 ### JSON ###
 To start the session in the mode, append "(JSON)" to the client handle. All responses will be sent back from the server as JSON objects.
 
@@ -44,12 +50,24 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
     Connected to oocsi.example.com.
     Escape character is '^]'.
     client: clientA(JSON)
-    server: {message: "welcome clientA"}
+    server: {"message" : "welcome clientB"}
     server: ...
-    server: {}
+    server: {"data":"5555","recipient":"clientA","timestamp":1447853221846,"sender":"clientB"}
+
+The last row indicates the specific message format for this communication mode.
 
 
 ## Sending messages ##
+Sending messages to other clients or channels (and their subscribed clients) is possible via two commands: `send` and `sendraw`. The first one is only applicable to Java clients that can encode the data payload as a Base64-encoded Java serialisation of a *Map<String, Object>* object. The format of the command is `send <receiving client handle or channel name> DATA`:
+
+    Trying 100.100.100.100...
+    Connected to oocsi.example.com.
+    Escape character is '^]'.
+    client: clientA
+    server: welcome clientA
+    client: send clientB rO0ABXNyABFqYXZhLnV0aWwuSGFzaE1hcAUH2sHDFmDRAwACRgAKbG9hZEZhY3RvckkACXRocmVzaG9sZHhwP0AAAAAAAAx3CAAAABAAAAABdAAEZGF0YXQABDU1NTV4
+
+Below is the `sendraw` variant, which allows to submit the data payload in a non-encoded way. The format of the command is `sendraw <receiving client handle or channel name> DATA` with the data being a string that will be transmitted verbatim.
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -60,6 +78,7 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
 
 
 ## Subscribing to a channel ## 
+Clients can subscribe to a channel by using the `subscribe <CHANNEL NAME>` command. From that point on, the client will receive (in addition to other messages) all messages sent by others to the given channel. If the client has been already subscribed to this channel, the command has no effect:
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -70,6 +89,7 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
 
 
 ## Unsubscribing from a channel
+Clients can unsubscribe from a channel by using the `unsubscribe <CHANNEL NAME>` command. From that point on, the client will not receive anymore messages sent to the given channel. If the client has not been subscribed to this channel, the command has no effect:
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -81,6 +101,8 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
 
 ## Listing all channels or client on server ##
 
+All *open channels* can be listed by using the `channels` command: 
+
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
     Escape character is '^]'.
@@ -89,6 +111,8 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
     client: channels
     server: clientA, clientB, testchannel
 
+
+All *connected clients* can be listed by using the `clients` command:
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -99,4 +123,18 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
     server: clientA, clientB
 
 
+## Saying good-bye ##
+Use the `quit` command to quit the current session and end the connection to the OOCSI server. The server will internally remove the channel associated to the client handle and also close previously subscribed to channels if they remain empty after the client has left the server.
+
+    Trying 100.100.100.100...
+    Connected to oocsi.example.com.
+    Escape character is '^]'.
+    client: clientA
+    server: welcome clientA
+    client: quit
+    Connection closed by foreign host.
+
+
+-----
+Protocol revision: Nov 18, 2015
 
