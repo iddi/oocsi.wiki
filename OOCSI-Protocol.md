@@ -56,8 +56,8 @@ To start the session in the mode, append "(JSON)" to the client handle. All resp
 
 The last row indicates the specific message format for this communication mode.
 
-
 ## Sending messages ##
+
 Sending messages to other clients or channels (and their subscribed clients) is possible via two commands: `send` and `sendraw`. The first one is only applicable to Java clients that can encode the data payload as a Base64-encoded Java serialisation of a *Map<String, Object>* object. The format of the command is `send <receiving client handle or channel name> DATA`:
 
     Trying 100.100.100.100...
@@ -77,6 +77,7 @@ Below is the `sendraw` variant, which allows to submit the data payload in a non
     client: sendraw clientB dataisdataisdata:isdata=isdata
 
 The two commands will not have a direct response from server.
+
 
 ## Subscribing to a channel ## 
 
