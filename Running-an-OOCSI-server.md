@@ -1,6 +1,8 @@
-# Running an OOCSI server #
+## Download ##
 
 The server comes as a pre-compiled .jar file: [OOCSI_server.jar](https://github.com/iddi/oocsi/releases/download/server_version_1.4/OOCSI_server.jar) (~250kB)
+
+## Running / Configuration ##
 
 It can be run simply by double-clicking on the JAR file in most operating systems. There are, however, command line parameters that are explained in the following:   
 
