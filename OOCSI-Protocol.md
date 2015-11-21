@@ -127,7 +127,7 @@ All *open channels* can be listed by using the `channels` command:
     server: clientA, clientB, testchannel
 
 
-All *sub channels* of a channel can be listed by using the `channels <CHANNEL>` command: 
+All *sub-channels* of a channel can be listed by using the `channels <CHANNEL>` command: 
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -152,5 +152,5 @@ Use the `quit` command to quit the current session and end the connection to the
 
 
 -----
-Protocol revision: Nov 18, 2015
+Protocol revision: Nov 21, 2015
 
