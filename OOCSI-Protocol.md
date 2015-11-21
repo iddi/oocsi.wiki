@@ -103,7 +103,18 @@ Clients can unsubscribe from a channel by using the `unsubscribe <CHANNEL NAME>`
     client: unsubscribe testchannel
 
 
-## Listing all channels or client on server ##
+## Listing all clients, channels or sub-channels on server ##
+
+All *connected clients* can be listed by using the `clients` command:
+
+    Trying 100.100.100.100...
+    Connected to oocsi.example.com.
+    Escape character is '^]'.
+    client: clientA
+    server: welcome clientA
+    client: clients
+    server: clientA, clientB
+
 
 All *open channels* can be listed by using the `channels` command: 
 
@@ -116,14 +127,14 @@ All *open channels* can be listed by using the `channels` command:
     server: clientA, clientB, testchannel
 
 
-All *connected clients* can be listed by using the `clients` command:
+All *sub channels* of a channel can be listed by using the `channels <CHANNEL>` command: 
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
     Escape character is '^]'.
     client: clientA
     server: welcome clientA
-    client: clients
+    client: channels testchannel
     server: clientA, clientB
 
 
