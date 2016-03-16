@@ -1,6 +1,6 @@
 ## Download ##
 
-The server comes as a pre-compiled .jar file: [OOCSI_server.jar](https://github.com/iddi/oocsi/releases/download/server_version_1.4/OOCSI_server.jar) (~250kB)
+The server comes as a pre-compiled .jar file: [OOCSI_server.jar](https://github.com/iddi/oocsi/releases/download/server_version_1.6/OOCSI_server.jar) (~250kB)
 
 ## Running / Configuration ##
 
