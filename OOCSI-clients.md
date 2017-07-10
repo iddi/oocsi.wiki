@@ -6,7 +6,7 @@ OOCSI is available as a [Processing](http://processing.org) library directly fro
 
 ## Java, Android
 
-OOCSI is available on the Java platform since its start. That includes the Android platform and several other languages that base on the [JVM platform](https://en.wikipedia.org/wiki/List_of_JVM_languages) such as Clojure, Groovy, Scala, Kotlin, JRuby and Jython. For all these, the OOCSI Java client library is available as [oocsi-client.jar](https://github.com/iddi/oocsi/tree/master/client/dist). The source code is managed in the same GitHub repository as the [OOCSI server](https://github.com/iddi/oocsi) code.
+OOCSI is available on the Java platform since its start. That includes the Android platform and several other languages that base on the [JVM platform](https://en.wikipedia.org/wiki/List_of_JVM_languages) such as Clojure, Groovy, Scala, Kotlin, JRuby and Jython. For all these, the OOCSI Java client library is available as [oocsi-client.jar](https://github.com/iddi/oocsi/tree/master/client/dist). The source code is managed in the same GitHub repository as the [OOCSI server](https://github.com/iddi/oocsi) code. More information on [[using the Java OOCSI client|using-the-java-oocsi-client]].
 
 ## JavaScript (websocket)
 
