@@ -1,0 +1,41 @@
+# OOCSI clients
+
+The OOCSI ecosystem relies on its clients that connect different platforms and programming languages to the OOCSI networking platform. Historically, OOCSI started as a Java implementation of client and server. That's why the Java, Android and Processing client support is the best and most feature complete till now. Below, you can find links to all client libraries.
+
+## Processing
+
+OOCSI is available as a [Processing](http://processing.org) library directly from within the Processing Environment. You can install it by using the [Processing library manager](https://processing.org/reference/libraries/); search for "oocsi" and click install, done. The [OOCSI for Processing](https://github.com/iddi/oocsi-processing) source code is available on GitHub as well.
+
+## Java, Android
+
+OOCSI is available on the Java platform since its start. That includes the Android platform and several other languages that base on the [JVM platform](https://en.wikipedia.org/wiki/List_of_JVM_languages) such as Clojure, Groovy, Scala, Kotlin, JRuby and Jython. For all these, the OOCSI Java client library is available as [oocsi-client.jar](https://github.com/iddi/oocsi/tree/master/client/dist). The source code is managed in the same GitHub repository as the [OOCSI server](https://github.com/iddi/oocsi) code.
+
+## JavaScript (websocket)
+
+## Python
+
+## Max MSP, PureData (OSC)
+
+## Arduino-ESP (embedded)
+
+## MQTT bridge
+
+The MQTT bridge is implemented as an example and available from the Processing distribution.
+
+## Client support overview
+
+|  | Java, Android, Processing | JavaScript (websocket) | Python | Max MSP, PureData (OSC) | Arduino-ESP (embedded) | MQTT bridge |
+| ---- |:----:|:----:|:----:|:----:|:----:|:----:|
+| Connecting | y | y | y | y | y | y |
+| Sending direct messages | y | y | y | y | y | y |
+| Receiving direct messages | y | y | y | y | y | y |
+| Sending channel messages | y | y | y | y | y | y |
+| Receiving channel messages | y | y | y | y | y | y |
+| Call-response messages | y | - | y | - | - | - |
+| Simple messages | y | y | y | y | y | y |
+| Rich content messages | y | - | - | - | - | - |
+| High-level functions | 
+| OOCSI variables | y | - | - | - | - | - |
+| Constellation | y | - | - | - | - | - |
+| Synchronization | y | - | - | - | - | - |
+| Negotiation | y | - | - | - | - | - |
