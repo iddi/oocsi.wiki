@@ -14,9 +14,13 @@ To use OOCSI from websites or mobile webviews, the OOCSI JavaScript library conn
 
 ## Python
 
+To use OOCSI from Python, there is an OOCSI Python package that can installed using `pip install oocsi`. The package distribution and source code are available from the [oocsi-python](https://github.com/iddi/oocsi-python) GitHub repository.
+
 ## Max MSP, PureData (OSC)
+Tbd. 
 
 ## Arduino-ESP (embedded)
+Tbd.
 
 ## MQTT bridge
 
