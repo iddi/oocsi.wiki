@@ -1,5 +1,3 @@
-# OOCSI clients
-
 The OOCSI ecosystem relies on its clients that connect different platforms and programming languages to the OOCSI networking platform. Historically, OOCSI started as a Java implementation of client and server. That's why the Java, Android and Processing client support is the best and most feature complete till now. Below, you can find links to all client libraries.
 
 ## Processing
@@ -12,6 +10,8 @@ OOCSI is available on the Java platform since its start. That includes the Andro
 
 ## JavaScript (websocket)
 
+To use OOCSI from websites or mobile webviews, the OOCSI JavaScript library connection can be used. This library connects to an OOCSI server via the websocket protocol and allows for communication with all other OOCSI clients by means of JSON-formatted messages. A short [introduction](https://github.com/iddi/oocsi-websocket) is explains how to use the library and the [examples](https://github.com/iddi/oocsi-websocket/tree/master/dist/examples) show it in the context of an interactive website.
+
 ## Python
 
 ## Max MSP, PureData (OSC)
@@ -20,7 +20,7 @@ OOCSI is available on the Java platform since its start. That includes the Andro
 
 ## MQTT bridge
 
-The MQTT bridge is implemented as an example and available from the Processing distribution.
+The MQTT bridge is implemented as an example and available from the Processing distribution [examples](https://github.com/iddi/oocsi-processing/tree/master/dist/oocsi/examples/Tools/MQTTBridge).
 
 ## Client support overview
 
