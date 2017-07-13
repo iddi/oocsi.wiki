@@ -39,7 +39,7 @@ The MQTT bridge is implemented as an example and available from the Processing d
 | Simple messages | y | y | y | y | y | y |
 | Rich content messages | y | - | - | - | - | - |
 | High-level functions | 
-| OOCSI variables | y | - | - | - | - | - |
+| OOCSI variables | y | - | y | - | - | - |
 | Constellation | y | - | - | - | - | - |
 | Synchronization | y | - | - | - | - | - |
 | Negotiation | y | - | - | - | - | - |
