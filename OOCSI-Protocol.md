@@ -58,7 +58,10 @@ The last row indicates the specific message format for this communication mode.
 
 ## Sending messages ##
 
-Sending messages to other clients or channels (and their subscribed clients) is possible via two commands: `send` and `sendraw`. The first one is only applicable to Java clients that can encode the data payload as a Base64-encoded Java serialisation of a *Map<String, Object>* object. The format of the command is `send <receiving client handle or channel name> DATA`:
+Sending messages to other clients or channels (and their subscribed clients) is possible via two commands: `send` and `sendraw`. 
+
+### Java (default) ###
+The first one is only applicable to Java clients that can encode the data payload as a Base64-encoded Java serialisation of a *Map<String, Object>* object. The format of the command is `send <receiving client handle or channel name> DATA`:
 
     Trying 100.100.100.100...
     Connected to oocsi.example.com.
@@ -67,6 +70,7 @@ Sending messages to other clients or channels (and their subscribed clients) is 
     server: welcome clientA
     client: send clientB rO0ABXNyABFqYXZhLnV0aWwuSGFzaE1hcAUH2sHDFmDRAwACRgAKbG9hZEZhY3RvckkACXRocmVzaG9sZHhwP0AAAAAAAAx3CAAAABAAAAABdAAEZGF0YXQABDU1NTV4
 
+### OSC/PureData/MaxMSP ###
 Below is the `sendraw` variant, which allows to submit the data payload in a non-encoded way. The format of the command is `sendraw <receiving client handle or channel name> DATA` with the data being a string that will be transmitted verbatim.
 
     Trying 100.100.100.100...
@@ -76,7 +80,17 @@ Below is the `sendraw` variant, which allows to submit the data payload in a non
     server: welcome clientA
     client: sendraw clientB dataisdataisdata:isdata=isdata
 
-The two commands will not have a direct response from server.
+### JSON ###
+Below is the `sendjson` variant, which allows to submit the data payload as JSON. The format of the command is `sendjson <receiving client handle or channel name> DATA` with the data being a JSON string that will be transmitted verbatim.
+
+    Trying 100.100.100.100...
+    Connected to oocsi.example.com.
+    Escape character is '^]'.
+    client: clientA
+    server: welcome clientA
+    client: sendjson clientB {"dataInt":1,"dataFloat":3.14,"dataString":"hello world"}
+
+The three different send commands will not have a direct response from server.
 
 
 ## Subscribing to a channel ##
@@ -153,4 +167,3 @@ Use the `quit` command to quit the current session and end the connection to the
 
 -----
 Protocol revision: Nov 21, 2015
-
