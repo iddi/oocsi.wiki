@@ -1,4 +1,6 @@
-The OOCSI server is available in two different versions, with or without WebSocket support. The version with WebSocket support is a much larger download (~50MB) and available from a separate GitHub repository: [OOCSI Server with WebSocket] (https://github.com/iddi/oocsi-web). The version without WebSocket support is smaller (~250k) and still supports all other client platforms, such as Java, Processing, Android, Python, C/C++, OSC and Pd or Max/MSP. For this version, please follow instructions below:
+# OOCSI server versions
+
+The OOCSI server is available in *two different versions*, with or without WebSocket support. The version with WebSocket support is a much larger download (~50MB) and available from a separate GitHub repository: [OOCSI Server with WebSocket](https://github.com/iddi/oocsi-web/releases). The version without WebSocket support is smaller (~250k) and still supports all other client platforms, such as Java, Processing, Android, Python, C/C++, OSC and Pd or Max/MSP. For this version, please follow instructions below:
 
 ## Download ##
 
