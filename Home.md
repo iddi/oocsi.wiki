@@ -9,7 +9,16 @@ There are two basic components that form an OOCSI network: the client and the se
 ## How to use OOCSI
 
 Find a [[server|running-an-oocsi-server]], use a [[client|OOCSI-clients]]. That simple.
+Ok, this is the fundament, but how to use it in real-life? We have collected a few use case scenarios to show how to use OOCSI. You can check the different scenarios and see which one fits best, then tweak it to your needs:
 
-## How it works internally
+* [[System design, group design project using different prototypes together|usecase-system-design]]
+* [[Probes, data collection from distributed probes in a network|usecase-probes]]
+* [[Micro-Services, number-crunching, machine learning in the network|usecase-micro-services]]
+* [[Dashboard, visualising data from multiple sources|usecase-dashboard]]
+
+If you discover an interesting scenario that is not listed above, please contact us.
+
+
+## How OOCSI works internally
 
 The entire OOCSI ecosystem is open-source and available from GitHub. If you interested in understanding the OOCSI communication protocol or if you would like to implement an OOCSI client for a new platform, find some more information here: [[OOCSI protocol|oocsi-protocol]]
