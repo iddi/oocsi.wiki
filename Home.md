@@ -12,9 +12,9 @@ Find a [[server|running-an-oocsi-server]], use a [[client|OOCSI-clients]]. That 
 Ok, this is the fundament, but how to use it in real-life? We have collected a few use case scenarios to show how to use OOCSI. You can check the different scenarios and see which one fits best, then tweak it to your needs:
 
 * [[System design, group design project using different prototypes together|use-case:-system-design]]
-* [[Probes, data collection from distributed probes in a network|usecase-probes]]
-* [[Micro-Services, number-crunching, machine learning in the network|usecase-micro-services]]
-* [[Dashboard, visualising data from multiple sources|usecase-dashboard]]
+* [[Probes, data collection from distributed probes in a network|use-case:-probes]]
+* [[Micro-Services, number-crunching, machine learning in the network|use-case:-micro-services]]
+* [[Dashboard, visualising data from multiple sources|use-case:-dashboard]]
 
 If you discover an interesting scenario that is not listed above, please contact us.
 
