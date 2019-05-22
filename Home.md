@@ -4,7 +4,7 @@ The OOCSI mission is to create a simple systems-interaction fabric for use by de
 
 OOCSI is a message-based communication framework that connects clients across different platforms or programming languages. OOCSI allows to send, receive and broadcast messages with arbitrary content.
 
-There are two basic components that form an OOCSI network: the client and the server. While the server can be started from the command line (see here), the client interface need to be embedded in other code and allows this code to access the OOCSI network, to send and receive data in a simple way.
+There are two basic components that form an OOCSI network: the client and the server. While the server can be started from the command line (see here), the client interface need to be embedded in other code and allows this code to access the OOCSI network, to send and receive data in a simple way. You can find a simple example under [Getting Started](https://github.com/iddi/oocsi/wiki/Getting-started).
 
 ## How to use OOCSI
 
