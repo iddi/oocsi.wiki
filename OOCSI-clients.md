@@ -8,19 +8,20 @@ OOCSI is available as a [Processing](http://processing.org) library directly fro
 
 OOCSI is available on the Java platform since its start. That includes the Android platform and several other languages that base on the [JVM platform](https://en.wikipedia.org/wiki/List_of_JVM_languages) such as Clojure, Groovy, Scala, Kotlin, JRuby and Jython. For all these, the OOCSI Java client library is available as [oocsi-client.jar](https://github.com/iddi/oocsi/tree/master/client/dist). The source code is managed in the same GitHub repository as the [OOCSI server](https://github.com/iddi/oocsi) code. More information on [[using the Java OOCSI client|using-the-java-oocsi-client]].
 
-## JavaScript (websocket)
-
-To use OOCSI from websites or mobile webviews, the OOCSI JavaScript library connection can be used. This library connects to an OOCSI server via the websocket protocol and allows for communication with all other OOCSI clients by means of JSON-formatted messages. A short [introduction](https://github.com/iddi/oocsi-websocket) is explains how to use the library and the [examples](https://github.com/iddi/oocsi-websocket/tree/master/dist/examples) show it in the context of an interactive website.
-
 ## Python
 
 To use OOCSI from Python, there is an OOCSI Python package that can installed using `pip install oocsi`. The package distribution and source code are available from the [oocsi-python](https://github.com/iddi/oocsi-python) GitHub repository.
 
-## Max MSP, PureData (OSC)
-Tbd. 
+## JavaScript (HTML/websocket)
+
+To use OOCSI from websites or mobile webviews, the OOCSI JavaScript library connection can be used. This library connects to an OOCSI server via the websocket protocol and allows for communication with all other OOCSI clients by means of JSON-formatted messages. A short [introduction](https://github.com/iddi/oocsi-websocket) is explains how to use the library and the [examples](https://github.com/iddi/oocsi-websocket/tree/master/dist/examples) show it in the context of an interactive website.
+
+## JavaScript (Node.js)
+
+To use OOCSI from Node.js, the OOCSI JavaScript library connection can be used. Install with `npm install oocsi`. This library connects to an OOCSI server via the websocket protocol and allows for communication with all other OOCSI clients by means of JSON-formatted messages. This is same to the HTML/websocket connection above.
 
 ## Arduino-ESP (embedded)
-Tbd.
+To use OOCSI from an embedded device such as ESP32 or ESP8266, you can use the Arduino IDE and the [OOCSI-ESP library](https://github.com/iddi/oocsi-esp).
 
 ## MQTT bridge
 
@@ -28,18 +29,18 @@ The MQTT bridge is implemented as an example and available from the Processing d
 
 ## Client support overview
 
-|  | Java, Android, Processing | JavaScript (websocket) | Python | Max MSP, PureData (OSC) | Arduino-ESP (embedded) | MQTT bridge |
-| ---- |:----:|:----:|:----:|:----:|:----:|:----:|
+|  | Java, Android, Processing | JavaScript (Web, Node.js)| Python | Arduino-ESP (embedded) | MQTT bridge |
+| ---- |:----:|:----:|:----:|:----:|:----:|
 | Connecting | y | y | y | y | y | y |
 | Sending direct messages | y | y | y | y | y | y |
 | Receiving direct messages | y | y | y | y | y | y |
 | Sending channel messages | y | y | y | y | y | y |
 | Receiving channel messages | y | y | y | y | y | y |
-| Call-response messages | y | - | y | - | - | - |
+| Call-response messages | y | y | y | - | - | - |
 | Simple messages | y | y | y | y | y | y |
 | Rich content messages | y | - | - | - | - | - |
 | High-level functions | 
-| OOCSI variables | y | - | y | - | - | - |
+| OOCSI variables | y | y | y | - | - | - |
 | Constellation | y | - | - | - | - | - |
 | Synchronization | y | - | - | - | - | - |
 | Negotiation | y | - | - | - | - | - |
