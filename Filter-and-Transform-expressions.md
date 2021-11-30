@@ -85,6 +85,8 @@
   <tr><td>STDEV(<i>expression</i>,n)</td><td>The standard deviation value of the expression computed over the last <i>n</i> (<= 50) events.</td></tr>
   <tr><td>MEAN(<i>expression</i>,n)</td><td>The mean value of the expression computed over the last <i>n</i> (<= 50) events.</td></tr>
   <tr><td>SUM(<i>expression</i>,n)</td><td>The sum of the expression computed over the last <i>n</i> (<= 50) events.</td></tr>
+  <tr><td>MIN(<i>expression</i>,n)</td><td>The minimum of the expression computed over the last <i>n</i> (<= 50) events.</td></tr>
+  <tr><td>MAX(<i>expression</i>,n)</td><td>The maximum of the expression computed over the last <i>n</i> (<= 50) events.</td></tr>
 </table>
 *Functions names are case insensitive.
 
