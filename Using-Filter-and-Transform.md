@@ -1,4 +1,45 @@
-# Filter and transform expressions
+# Filter and transform
+
+You can let the OOCSI server do some computing work for you and __this works on ALL platforms that OOCSI supports__: by subscribing from a client to a channel with additional filter and/or transform expressions, you can control which messages will be received on the client ("filter") and/or you can compute new values based on the message contents ("transform").
+
+Let's start with the __filter__ example. We use the Processing OOCSI client, but any other platform should be fine. We subscribe to a channel "testchannel" and this is a built-in channel in the OOCSI system that delivers a steady stream of messages automatically. 
+
+````Java
+    // subscribe to receive ALL messages
+    oocsi.subscribe("testchannel", "handleMessages");
+````
+Now we want to filter this stream and only receive messages in which the position value is larger than 100:
+
+````Java
+    // subscribe with filter to only receive messages that match the filter expression
+    oocsi.subscribe("testchannel[filter(position > 100)]", "handleMessages");
+````
+
+We can also create more complex filter expressions, such as:
+
+````Java
+    // subscribe and filter messages with position value > 100 and color value < 100
+    oocsi.subscribe("testchannel[filter(position > 100 && color < 100)]", "handleMessages");
+````
+
+For the __transform__, it's not much different. You can use expressions similar to filtering, but this time for computing new values that are assigned to existing or new attributes in the **transformed** message. This is an example:
+
+````Java
+    // subscribe and transform messages with new value position_sq
+    oocsi.subscribe("testchannel[transform(position_sq, position * position)]", "handleMessages");
+````
+
+The first parameter of transform is the message value that the computed result will be assigned to. This can be a new value (see above) or an existing value that is simply replaced.
+
+You can also combine filter and transform in a single expression as well as multiple filter and transform expressions. They just need to be separated by semicolon ';':
+
+````Java
+    // subscribe and transform messages with new value position_sq
+    oocsi.subscribe("testchannel[filter(position<100);transform(position_sq, position * position)]", "handleMessages");
+````
+
+
+## Expressions
 
 ### Supported Operators
 <table>
