@@ -42,7 +42,7 @@ Now the real deal, These lines will add the real functionality to your prototype
 
 ---
 
-## Sensor:
+# Sensor:
 
 Create a sensor that sends data to home-assistant.
 
@@ -54,7 +54,7 @@ device.add_sensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
 
 [Sensor parameters](https://www.notion.so/8f29cf0c6bbf402290fbccb774be916c)
 
-## Number input:
+# Number input:
 
 Create a number input in home-assistant.
 
@@ -84,7 +84,7 @@ device.add_binary_sensor(Name, OOCSI Channel, Sensortype, Default state, icon)
 
 [Binary sensor parameters:](https://www.notion.so/ab39d8f6044c4f529c9344e523549c67)
 
-## Switch:
+# Switch:
 
 Create a digital switch in home-assistant.
 
@@ -102,7 +102,7 @@ device.add_switch(Name, Switchchannel, Switchtype, Default state, icon)
 {state,<True/False>}
 ```
 
-## Light:
+# Light:
 
 Create a digital light remote in home-assistant.
 
