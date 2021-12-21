@@ -17,7 +17,9 @@ device = o.heyOOCSI()
 Add some extra information so everyone knows who they're talking with.
 
 ---
-
+```cpp
+device.add_property(propertyName, propertyValue)
+```
 ```python
 device.add_property(propertyName, propertyValue)
 ```
@@ -47,9 +49,13 @@ Now the real deal, These lines will add the real functionality to your prototype
 Create a sensor that sends data to home-assistant.
 
 ---
+```cpp
 
+```
 ```python
 device.add_sensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
+Arduino & ESP
+device.addSensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
 ```
 
 [Sensor parameters](https://www.notion.so/8f29cf0c6bbf402290fbccb774be916c)
