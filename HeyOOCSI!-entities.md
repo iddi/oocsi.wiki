@@ -42,7 +42,7 @@ Contains location data of the device, currently not implemented properly in home
 Now the real deal, These lines will add the real functionality to your prototype, pick one you are interested in!
 
 ---
-
+<details>
 ## **Sensor:**
 
 Create a sensor that sends data to home-assistant.
@@ -79,9 +79,8 @@ prototypename.addNumber(Name, OOCSI Channel, Min-Max, Unit, Default value, icon)
 ```python
 {"value", <value>}
 ```
-
-## **Binary sensor:**
-
+<details>
+<summary><h2>Binary sensor:</h2></summary>
 Create a binary sensor display in home-assistant.
 
 ---
@@ -89,7 +88,7 @@ Create a binary sensor display in home-assistant.
 ```python
 prototypename.addBinarySensor(Name, OOCSI Channel, Sensortype, Default state, icon)
 ```
-
+</details>
 | Name          | description                                                   | Tags              | allowed                                                                                      |
 |---------------|---------------------------------------------------------------|-------------------|----------------------------------------------------------------------------------------------|
 | Name          | Device name.                                                  | Required, String  | Any.                                                                                         |
@@ -97,6 +96,8 @@ prototypename.addBinarySensor(Name, OOCSI Channel, Sensortype, Default state, ic
 | Type          | The type of binary sensor.                                    | Optional, String  | https://developers.home-assistant.io/docs/core/entity/binary-sensor#available-device-classes |
 | Default value | Value of sensor when starting.                                | Boolean, Required | Value of sensor when starting.                                                               |
 | Icon          | The icon displayed in HA.                                     | Optional, String  | https://materialdesignicons.com/ Copy the title of the icon page                             |
+
+
 
 ## **Switch:**
 
