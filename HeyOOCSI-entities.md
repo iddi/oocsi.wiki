@@ -49,12 +49,9 @@ Now the real deal, These lines will add the real functionality to your prototype
 Create a sensor that sends data to home-assistant.
 
 ---
-```cpp
-
-```
 ```python
 device.add_sensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
-Arduino & ESP
+#Arduino & ESP
 device.addSensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
 ```
 
