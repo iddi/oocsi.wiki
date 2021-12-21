@@ -1,3 +1,5 @@
+# heyOOCSI properties
+
 ## Create a HeyOOCSI device:
 
 To integrate OOCSI with home-assistant we need to create a heyOOCSI device:
