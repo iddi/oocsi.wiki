@@ -16,7 +16,7 @@ OOCSIDevice prototypename = oocsi.heyOOCSI("prototypename");
 ```
 ## OOCSI Properties:
 
-Add some extra information so everyone knows who they're talking with.
+Add some extra information so everyone knows who they're talking with. such as creator information.
 
 ---
 ```python
