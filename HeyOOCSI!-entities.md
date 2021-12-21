@@ -42,7 +42,7 @@ Contains location data of the device, currently not implemented properly in home
 Now the real deal, These lines will add the real functionality to your prototype, pick one you are interested in!
 
 ---
-<details><summary><h2>Sensor:</h2></summary>
+<details open><summary><h2>Sensor:</h2></summary>
 
 
 Create a sensor that sends data to home-assistant.
@@ -62,7 +62,7 @@ prototypename.addSensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
 | Icon          | The icon displayed in HA.                                     | Optional, String | https://materialdesignicons.com/ Copy the title of the icon page                       |
 </details>
 
-<details><summary><h2>Number input:</h2></summary>
+<details open><summary><h2>Number input:</h2></summary>
 Create a number input in home-assistant.
 
 ---
@@ -87,7 +87,7 @@ prototypename.addNumber(Name, OOCSI Channel, Min-Max, Unit, Default value, icon)
 {"value", <value>}
 ```
 </details>
-<details><summary><h2>Binary sensor:</h2></summary>
+<details open><summary><h2>Binary sensor:</h2></summary>
 Create a binary sensor display in home-assistant.
 
 ---
@@ -105,7 +105,7 @@ prototypename.addBinarySensor(Name, OOCSI Channel, Sensortype, Default state, ic
 | Icon          | The icon displayed in HA.                                     | Optional, String  | https://materialdesignicons.com/ Copy the title of the icon page                             |
 
 </details>
-<details><summary><h2>Switch:</h2></summary>
+<details open><summary><h2>Switch:</h2></summary>
 
 
 Create a digital switch in home-assistant.
@@ -131,7 +131,7 @@ prototypename.addSwitch(Name, Switchchannel, Switchtype, Default state, icon)
 {state,<True/False>}
 ```
 </details>
-<details><summary><h2>Light:</h2></summary>
+<details open><summary><h2>Light:</h2></summary>
 
 
 Create a digital light remote in home-assistant.
