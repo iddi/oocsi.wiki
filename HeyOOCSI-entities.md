@@ -5,23 +5,24 @@
 To integrate OOCSI with home-assistant we need to create a heyOOCSI device:
 
 ---
-
+### python
 ```python
 from oocsi import OOCSI
 o = OOCSI('testHeyOOCSI', 'localhost')
-device = o.heyOOCSI()
+prototypename = o.heyOOCSI()
 ```
-
+### Arduino
+```c++
+oocsi.connect("devicename", "server IP", "ssid", "password");
+OOCSIDevice prototypename = oocsi.heyOOCSI("prototypename");
+```
 ## OOCSI Properties:
 
 Add some extra information so everyone knows who they're talking with.
 
 ---
-```cpp
-device.add_property(propertyName, propertyValue)
-```
 ```python
-device.add_property(propertyName, propertyValue)
+prototypename.addProperty(propertyName, propertyValue)
 ```
 
 TBD. Will be finished after device page is intergrated
@@ -33,7 +34,7 @@ Add a location for later location based systems.
 ---
 
 ```python
-device.add_location(location_name, latitude, longitude)
+prototypename.addLocation(location_name, latitude, longitude)
 ```
 
 Contains location data of the device, currently not implemented properly in home assistant. Requires Latitude and Longitude values as a float to create a detailed location.
@@ -50,9 +51,7 @@ Create a sensor that sends data to home-assistant.
 
 ---
 ```python
-device.add_sensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
-#Arduino & ESP
-device.addSensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
+prototypename.addSensor(Name, OOCSI Channel, Type, Unit, Default value, icon)
 ```
 
 [Sensor parameters](https://www.notion.so/8f29cf0c6bbf402290fbccb774be916c)
@@ -64,7 +63,7 @@ Create a number input in home-assistant.
 ---
 
 ```python
-device.add_number(Name, OOCSI Channel, Min-Max, Unit, Default value, icon)
+prototypename.addNumber(Name, OOCSI Channel, Min-Max, Unit, Default value, icon)
 ```
 
 [Number parameters](https://www.notion.so/2210cea9884d42138dc037bae4f81c49)
@@ -82,7 +81,7 @@ Create a binary sensor display in home-assistant.
 ---
 
 ```python
-device.add_binary_sensor(Name, OOCSI Channel, Sensortype, Default state, icon)
+prototypename.addBinarySensor(Name, OOCSI Channel, Sensortype, Default state, icon)
 ```
 
 [Binary sensor parameters:](https://www.notion.so/ab39d8f6044c4f529c9344e523549c67)
@@ -94,7 +93,7 @@ Create a digital switch in home-assistant.
 ---
 
 ```python
-device.add_switch(Name, Switchchannel, Switchtype, Default state, icon)
+prototypename.addSwitch(Name, Switchchannel, Switchtype, Default state, icon)
 ```
 
 [Copy of Binary sensor parameters:](https://www.notion.so/8d5da9f520e34a18abc2ae7b11178426)
@@ -112,7 +111,7 @@ Create a digital light remote in home-assistant.
 ---
 
 ```python
-device.add_light(Name, OOCSI Channel, Ledtype, Spectrum, Default state, Default brightness, Miredminmax, icon)
+prototypename.addLight(Name, OOCSI Channel, Ledtype, Spectrum, Default state, Default brightness, Miredminmax, icon)
 ```
 
 [Light parameters:](https://www.notion.so/ef783aa9f1934f27a158454e3369a08e)
@@ -145,7 +144,7 @@ After creating the prototype properties we need to submit everything.
 ---
 
 ```python
-device.sayHi()
+prototypename.sayHi()
 ```
 
 This command sends the device properties to home-asssistant and makes your device good to go!
