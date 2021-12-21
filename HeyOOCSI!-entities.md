@@ -64,7 +64,15 @@ Create a number input in home-assistant.
 prototypename.addNumber(Name, OOCSI Channel, Min-Max, Unit, Default value, icon)
 ```
 
-[Number parameters](https://www.notion.so/2210cea9884d42138dc037bae4f81c49)
+| Name              | description                                                   | Tags             | allowed                                                                                |
+|-------------------|---------------------------------------------------------------|------------------|----------------------------------------------------------------------------------------|
+| Name              | Device name.                                                  | Required, String | Any.                                                                                   |
+| OOCSI Channel     | The OOCSI Channel we will use to communicate with the entity. | Required, String | An unique name per device.                                                             |
+| Min and Max value | The minimum and maximum value the number input can take.      | Array, Float     | Any float, default 0 to 100                                                            |
+| Unit              | The unit of input.                                            | String           | https://developers.home-assistant.io/docs/core/entity/sensor/#available-device-classes |
+| Default value     | Value of sensor when starting.                                | Float            | Any.                                                                                   |
+| Mode              | The way of input.                                             | TBD.             |                                                                                        |
+| Icon              | The icon displayed in HA.                                     | String           | https://materialdesignicons.com/ Copy the title of the icon page                       |
 
 ### Output:
 
@@ -82,7 +90,13 @@ Create a binary sensor display in home-assistant.
 prototypename.addBinarySensor(Name, OOCSI Channel, Sensortype, Default state, icon)
 ```
 
-[Binary sensor parameters:](https://www.notion.so/ab39d8f6044c4f529c9344e523549c67)
+| Name          | description                                                   | Tags              | allowed                                                                                      |
+|---------------|---------------------------------------------------------------|-------------------|----------------------------------------------------------------------------------------------|
+| Name          | Device name.                                                  | Required, String  | Any.                                                                                         |
+| OOCSI Channel | The OOCSI Channel we will use to communicate with the entity. | Required, String  | An unique name per device.                                                                   |
+| Type          | The type of binary sensor.                                    | Optional, String  | https://developers.home-assistant.io/docs/core/entity/binary-sensor#available-device-classes |
+| Default value | Value of sensor when starting.                                | Boolean, Required | Value of sensor when starting.                                                               |
+| Icon          | The icon displayed in HA.                                     | Optional, String  | https://materialdesignicons.com/ Copy the title of the icon page                             |
 
 ## **Switch:**
 
@@ -94,7 +108,14 @@ Create a digital switch in home-assistant.
 prototypename.addSwitch(Name, Switchchannel, Switchtype, Default state, icon)
 ```
 
-[Copy of Binary sensor parameters:](https://www.notion.so/8d5da9f520e34a18abc2ae7b11178426)
+| Name          | description                                                   | Tags              | allowed                                                                               |
+|---------------|---------------------------------------------------------------|-------------------|---------------------------------------------------------------------------------------|
+| Name          | Device name.                                                  | Required, String  | Any.                                                                                  |
+| OOCSI Channel | The OOCSI Channel we will use to communicate with the entity. | Required, String  | An unique name per device.                                                            |
+| Type          | The type of binary sensor.                                    | Optional, String  | https://developers.home-assistant.io/docs/core/entity/switch#available-device-classes |
+| Default value | Value of sensor when starting.                                | Boolean, Required | Value of sensor when starting.                                                        |
+| Icon          | The icon displayed in HA.                                     | Optional, String  | https://materialdesignicons.com/ Copy the title of the icon page                      |
+|               |                                                               |                   |                                                                                       |
 
 ### Output:
 
@@ -112,7 +133,16 @@ Create a digital light remote in home-assistant.
 prototypename.addLight(Name, OOCSI Channel, Ledtype, Spectrum, Default state, Default brightness, Miredminmax, icon)
 ```
 
-[Light parameters:](https://www.notion.so/ef783aa9f1934f27a158454e3369a08e)
+| Name                                                                | description                                                                          | Tags                             | allowed                                                            |
+|---------------------------------------------------------------------|--------------------------------------------------------------------------------------|----------------------------------|--------------------------------------------------------------------|
+| Name                                                                | Device name.                                                                         | Required, String                 | Any.                                                               |
+| OOCSI Channel                                                       | The OOCSI Channel we will use to communicate with the entity.                        | Required, String                 | An unique name per device.                                         |
+| Led type                                                            | what type of lamp are you using?                                                     | Required, String                 | RGB, RGBW, RGBWW, CCT, DIMMABLE, ONOFF                             |
+| Spectrum                                                            | what spectrum(s) do you want your light to display only needed when using rgb lights | Optional, Required, String array | CCT, WHITE, RGB                                                    |
+| Default state                                                       | State of lamp when starting.                                                         | Boolean, Optional                | Value of light when starting. default = off                        |
+| Default brightness                                                  | brightness value of light when starting.                                             | Int                              | The default brightness when switching on. Value from 0 to 255      |
+| Mired Min and Max, These are only required when using CCT only leds | The maximum and minimum values of the colour temperature                             | Int array, Optional              | Any integer your light supports, this is meant for colour accuracy |
+| Icon                                                                | The icon displayed in HA.                                                            | Optional, String                 | https://materialdesignicons.com/ Copy the title of the icon page   |
 
 ### Output:
 
