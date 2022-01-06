@@ -8,9 +8,11 @@ OOCSI is available as a [Processing](http://processing.org) library directly fro
 
 OOCSI is available on the Java platform since its start. That includes the Android platform and several other languages that base on the [JVM platform](https://en.wikipedia.org/wiki/List_of_JVM_languages) such as Clojure, Groovy, Scala, Kotlin, JRuby and Jython. For all these, the OOCSI Java client library is available as [oocsi-client.jar](https://github.com/iddi/oocsi/tree/master/client/dist). The source code is managed in the same GitHub repository as the [OOCSI server](https://github.com/iddi/oocsi) code. More information on [[using the Java OOCSI client|using-the-java-oocsi-client]].
 
-## Python
+## Python & Micropython
 
 To use OOCSI from Python, there is an OOCSI Python package that can installed using `pip install oocsi`. The package distribution and source code are available from the [oocsi-python](https://github.com/iddi/oocsi-python) GitHub repository.
+
+If you would like to use OOCSI with Micropython on an embedded platform, we have a special distribution for that, too: [OOCSI for Micropython](https://github.com/iddi/oocsi-micropython).
 
 ## JavaScript (HTML/websocket)
 
@@ -29,7 +31,7 @@ The MQTT bridge is implemented as an example and available from the Processing d
 
 ## Client support overview
 
-|  | Java, Android, Processing | JavaScript (Web, Node.js)| Python | Arduino-ESP (embedded) | MQTT bridge |
+|  | Java, Android, Processing | JavaScript (Web, Node.js) | Python | Arduino-ESP (embedded) | MQTT bridge |
 | ---- |:----:|:----:|:----:|:----:|:----:|
 | Connecting | y | y | y | y | y | y |
 | Sending direct messages | y | y | y | y | y | y |
@@ -37,8 +39,8 @@ The MQTT bridge is implemented as an example and available from the Processing d
 | Sending channel messages | y | y | y | y | y | y |
 | Receiving channel messages | y | y | y | y | y | y |
 | Call-response messages | y | y | y | - | - | - |
-| Simple messages | y | y | y | y | y | y |
-| Rich content messages | y | - | - | - | - | - |
+| Nested JSON messages | y | y | y | y | y | y |
+| Delayed and retained messages | y | y | y | y | y | y |
 | High-level functions | 
 | OOCSI variables | y | y | y | - | - | - |
 | Constellation | y | - | - | - | - | - |
