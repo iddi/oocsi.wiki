@@ -3,13 +3,13 @@
 To integrate OOCSI with home-assistant we need to create a heyOOCSI device:
 
 ---
-### python
+### Python
 ```python
 from oocsi import OOCSI
 o = OOCSI('testHeyOOCSI', 'localhost')
 prototypename = o.heyOOCSI()
 ```
-### Arduino
+### Arduino / ESP
 ```c++
 oocsi.connect("devicename", "server IP", "ssid", "password");
 OOCSIDevice prototypename = oocsi.heyOOCSI("prototypename");
