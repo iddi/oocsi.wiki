@@ -8,7 +8,7 @@ If you are running your own server on your computer, is it still running? Perhap
 
 Still nothing? Check this: OOCSI uses a communication protocol on port 4444 (default, can be changed on the server). It might be that your Wifi network or Internet Provider blocks this port. Probably it is best to ask an administrator about this.
 
-## Why was my client rejected at the server?
+## Why was my client rejected by the server?
 
 Probably you just reconnected after an earlier connection was ended abruptly. It could be that the server still remembers that connection and your client handle. Just wait for 2 minutes before reconnecting or choose a different handle for the time being. The newest server versions will resolve this case automatically, so this issue will disappear in the future.
 
@@ -42,4 +42,15 @@ Always send the data that belongs together in *a single* message, like so:
 
     oocsi.data("key1", 3).data("key2", 43.21).data("key3", "cucumber").send();
 
+## Why can my client not receive its own messages to a channel?
 
+The OOCSI system prevents that a message echo's back to the client that sent the message, even if the client is subscribed to the channel that the message was sent to. We designed this feature to avoid all kinds of communication problems, and this has worked well so far (8 years and counting). If you would like to receive your message back, you can send it to the "echo" client and it will send the message directly back to you:
+````java
+// example for Processing
+
+// message is sent to echo client
+oocsi.channel("echo").data("mydata", 3.1415).send();
+
+// you will receive this message back
+````
+ 
