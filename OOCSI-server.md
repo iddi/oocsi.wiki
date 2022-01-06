@@ -7,7 +7,7 @@ The OOCSI server is the hub in an OOCSI network. It is a central component that 
 The OOCSI server is available in *three different versions*:
 
 - mini server (small footprint, great for local use, no Websocket support, no OOCSI tools): see below for more information
-- web server (all platforms, all tools): [OOCSI-web](https://github.com/iddi/oocsi-web/releases)
+- web server (all platforms, all tools): [OOCSI-web](https://github.com/iddi/oocsi-web)
 - web server for Docker (same as the web server, ready for use as a Docker container): [Docker Hub](https://hub.docker.com/r/matsfunk/oocsi-server)
 
 
@@ -18,7 +18,7 @@ The mini server supports all client platforms except for Websocket communication
 
 ### Download
 
-Once Java is installed on your system, you can download and run the OOCSI server. The server comes as a pre-compiled .jar file: [OOCSI_server.jar](https://github.com/iddi/oocsi/releases/download/server_version_1.7/OOCSI_server.jar) (2 MB).
+Once Java is installed on your system, you can download and run the OOCSI server. The server comes as a pre-compiled .jar file: [OOCSI_server.jar](https://github.com/iddi/oocsi/releases) (2 MB).
 
 
 ### Running / Configuration
