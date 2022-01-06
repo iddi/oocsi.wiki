@@ -1,6 +1,6 @@
 ## Create a HeyOOCSI device:
 
-To integrate OOCSI with home-assistant we need to create a heyOOCSI device:
+To integrate OOCSI with HomeAssistant we need to create a heyOOCSI device:
 
 ---
 ### Python
@@ -23,7 +23,7 @@ Add some extra information so everyone knows who they're talking with. such as c
 prototypename.addProperty(propertyName, propertyValue)
 ```
 
-TBD. Will be finished after device page is intergrated
+TBD. Will be finished after device page is integrated
 
 ## OOCSI Location:
 

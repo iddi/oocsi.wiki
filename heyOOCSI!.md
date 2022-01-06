@@ -1,15 +1,15 @@
 ## What is heyOOCSI
-HeyOOCSI is a new oocsi feature to open up oocsi devices to Home-Assistant!
-This allows you to control your prototypes and other smart devices more easily. Because it home assistant has a lot of integrations this makes your prototype compatible with even more data and actuators for you to work with. Create a new light switch for your brand new Philips HUE bulb or use your solar energy data to control your prototype!
+
+HeyOOCSI is a new OOCSI feature to open up OOCSI devices to HomeAssistant! This allows you to control your prototypes and other smart devices more easily. Because HomeAssistant has a lot of integrations this makes your prototype compatible with even more data and actuators for you to work with. Create a new light switch for your brand new Philips Hue bulb or use your solar energy data to control your prototype!
 
 ## What is required?
+
 For this project you need:
-* a Homeassistant server (eg. Raspberry pi).
-* An OOCSI compatible microcontroller
+* a HomeAssistant server (e.g. on a Raspberry Pi).
+* an OOCSI-compatible microcontroller (ESP or Arduino)
 
-## Setting up home assistant
+## Setting up HomeAssistant
 
-For heyOOCSI to work you need A device running home assistant and an oocsi device. To set-up Homeassistant check [this link.](https://www.home-assistant.io/installation/). After installing your fresh new homeassistant build you need to add the Oocsi component into the home assistant folder (the same folder as the **configuration.yaml** file).To add the oocsi server to homeassistant go to the supervisor section in the bottom left. After that in the add-on store click on the three little dots in the top right corner. Here click **add repository** and fill in this link:
-https://github.com/Cyanogenbot/OOCSI-for-Homeassistant
+For heyOOCSI! to work you need a device running HomeAssistant and an OOCSI device. To set-up HomeAssistant check [this link.](https://www.home-assistant.io/installation/). After installing your fresh new HomeAssistant build you need to add the OOCSI component into the HomeAssistant folder (the same folder as the **configuration.yaml** file). To add the OOCSI server to HomeAssistant, go to the supervisor section in the bottom left. After that in the add-on store click on the three little dots in the top right corner. Here click **add repository** and fill in this link:
 
-
+    https://github.com/iddi/oocsi-web-docker

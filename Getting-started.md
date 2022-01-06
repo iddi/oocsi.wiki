@@ -12,32 +12,39 @@ The OOCSI server can be run directly by double-clicking the .jar file on most op
 
 Run the server on a specific port (instead of the default port 4444):
 
-	java -jar OOCSI_server.jar -port 4545
+````shell
+java -jar OOCSI_server.jar -port 4545
+````
 
 ### Logging
 
 Switch on logging to the console:
-
-	java -jar OOCSI_server.jar -logging
+````shell
+java -jar OOCSI_server.jar -logging
+````
 
 Switch on logging to a file "logfile.txt":
-
-	java -jar OOCSI_server.jar -logging > logfile.txt
+````shell
+java -jar OOCSI_server.jar -logging > logfile.txt
+````
 
 ### Clients
 
 Allow a maximum number of clients to be connected. In the following example it is restricted to 55 :
-
-	java -jar OOCSI_server.jar -clients 55
+````shell
+java -jar OOCSI_server.jar -clients 55
+````
 
 It is possible to specify users who are protected by a password. User and password are separated by a double-colon and a semicolon separates different users. You can use alphanumerical characters, including: '-', '_', '.', '$', and '%' for a password of any length. 
-An example with two users: Alice with password "Pa$$word%%" and Bob with password "bob-pas$worD":
-
-	java -jar OOCSI_server.jar -users Alice:Pa$$word%%;Bob:bob-pas$worD
+An example with two users: Alice with password `Pa$$word%%` and Bob with password `bob-pas$worD`:
+````shell
+java -jar OOCSI_server.jar -users Alice:Pa$$word%%;Bob:bob-pas$worD
+````
 
 As expected, all parameters can be used at the same time, like this:
-
-	java -jar OOCSI_server.jar -logging -clients 55 -port 4545 -users Alice:Pa$$word%%;Bob:bob-pas$worD
+````shell
+java -jar OOCSI_server.jar -logging -clients 55 -port 4545 -users Alice:Pa$$word%%;Bob:bob-pas$worD
+````
 
 
 ## OOCSI Client
@@ -53,23 +60,28 @@ The Java OOCSI client can be embedded in any Java program (or anything running o
 
 First, create an OOCSI client by providing a unique name to the OOCSIClient constructor:
 
-	OOCSIClient sender = new OOCSIClient("sender");
-	
+````java
+OOCSIClient sender = new OOCSIClient("sender");
+````
+
 Connecting to an OOCSI server on the same machine and default port 4444.
-	
-	sender.connect("localhost", 4444);
+````java	
+sender.connect("localhost", 4444);
+````
 
 Connecting to an OOCSI server on a different machine and custom port 4545.
-	
-	sender.connect("123.123.123.123", 4545);
-
+````java	
+sender.connect("123.123.123.123", 4545);
+````
 
 ### Sending messages
 
 Use the OOCSIMessage class to create and send messages on the OOCSI network:
 
-	new OOCSIMessage(sender, "mychannel").data("mykey", "myvalue").send();
-	
+````java
+new OOCSIMessage(sender, "mychannel").data("mykey", "myvalue").send();
+````
+
 In this example, a message is created and to be sent with the OOCSIClient "sender" and destined for the channel "mychannel". A key-value pair ("mykey" : "myvalue") is added to the message by calling the data() method and finally, the message is sent.
 
 
@@ -77,86 +89,92 @@ In this example, a message is created and to be sent with the OOCSIClient "sende
 
 For receiving messages, another OOCSI client is initialized and started: 
 
-	OOCSIClient recipient = new OOCSIClient("myrecipient");
-	recipient.connect("localhost", 4444);
-	
+````java
+OOCSIClient recipient = new OOCSIClient("myrecipient");
+recipient.connect("localhost", 4444);
+````
+
 Again, make sure that the client name is unique and connecting to the correct server.
 
 In the next example, the client "recipient" subscribes to the channel "mychannel" and provides an EventHandler instance. This newly instantiated object asynchronously receives all events sent in the respective channel and will call the internal method "receive". In this example, the event timestamp will be printed in the console window.
 
-	recipient.subscribe("mychannel", new EventHandler() {
-		public void receive(OOCSIEvent event) {
-			System.out.println(event.getTimestamp());
-		}
-	});
-
+````java
+recipient.subscribe("mychannel", new EventHandler() {
+	public void receive(OOCSIEvent event) {
+		System.out.println(event.getTimestamp());
+	}
+});
+````
 
 ### Getting data from events
 
 An OOCSIEvent has built-in infrastructure-level data fields such as _sender_, _timestamp_, and _channel_. Also, the _recipient_ field is provided for some client implementations. Each of these fields can be accessed with dedicated getter methods:
+````java
+OOCSIEvent event = ...
 
-	OOCSIEvent event = ...
-	
-	String sender = event.getSender();
-	String channel = event.getChannel();
-	String channel = event.getRecipient();
-	
-	Date timestamp = event.getTimestamp();
-	long unixTime = event.getTime();
-	
+String sender = event.getSender();
+String channel = event.getChannel();
+String channel = event.getRecipient();
+
+Date timestamp = event.getTimestamp();
+long unixTime = event.getTime();
+````
+
 Apart from that, OOCSIEvents have a data payload that is freely definable and provided as a key-value store (Map<String, Object>). Such key-value pairs can be accessed with helper methods
 that will convert the data type of the value accordingly: 
-	 
-	OOCSIEvent event = ...
-	
-	String stringValue = event.getString("mykey");
-	Object objectValue = event.getObject("mykey");
-	
-Events do not guarantee that specific keys and values are included. For these cases, default values can be used in the retrieval of event data. These default values (with the correct data type) are added to the retrieval call as a second parameter, and they will be assigned if (1) the key could not be found, or if (2) the value could not converted to the specified data type.
+````java	 
+OOCSIEvent event = ...
 
-	
-	OOCSIEvent event = ...
-	
-	// retrieval with an additional default value
-	String stringValue = event.getString("mykey", "default");
-	long longValue = event.getLong("mykey", 0);
-	int intValue = event.getInt("mykey", 0);
-	boolean booleanValue = event.getInt("mykey", false);
+String stringValue = event.getString("mykey");
+Object objectValue = event.getObject("mykey");
+````
+
+Events do not guarantee that specific keys and values are included. For these cases, default values can be used in the retrieval of event data. These default values (with the correct data type) are added to the retrieval call as a second parameter, and they will be assigned if (1) the key could not be found, or if (2) the value could not converted to the specified data type.
+````java	
+OOCSIEvent event = ...
+
+// retrieval with an additional default value
+String stringValue = event.getString("mykey", "default");
+long longValue = event.getLong("mykey", 0);
+int intValue = event.getInt("mykey", 0);
+boolean booleanValue = event.getInt("mykey", false);
+````
 
 As an alternative to using default values, one can also check whether the key is included in the event:
+````java
+OOCSIEvent event = ...
 
-	OOCSIEvent event = ...
-	
-	if(event.has("mykey")) {
-		// retrieve value
-	}
-	
+if(event.has("mykey")) {
+	// retrieve value
+}
+````
+
 Finally, events can provide a list of included keys, which can be used to dump all data or to retrieve all data systematically. 
+````java
+OOCSIEvent event = ...
 
-	OOCSIEvent event = ...
-	
-	String[] keys = event.keys();
-	
-
+String[] keys = event.keys();
+````	
 
 
 ### Full example
 
 The full example below registers two clients, one subscribes for messages in the channel "mychannel" and the other one will send a single message to this channel. The subscribing client receives the messages and prints out the value associated with the key "mykey" and the timestamp of the event in the console.
 
+````java
+OOCSIClient recipient = new OOCSIClient("myrecipient");
 
-	OOCSIClient recipient = new OOCSIClient("myrecipient");
-	
-	recipient.connect("localhost", 4444);
-	
-	recipient.subscribe("mychannel", new EventHandler() {
-		public void receive(OOCSIEvent event) {
-			System.out.println(event.getString("mykey") + " >> " + event.getTimestamp());
-		}
-	});
+recipient.connect("localhost", 4444);
 
-	OOCSIClient sender = new OOCSIClient("sender");
-	
-	sender.connect("localhost", 4444);
-	
-	new OOCSIMessage(sender, "mychannel").data("mykey", "myvalue").send();
+recipient.subscribe("mychannel", new EventHandler() {
+	public void receive(OOCSIEvent event) {
+		System.out.println(event.getString("mykey") + " >> " + event.getTimestamp());
+	}
+});
+
+OOCSIClient sender = new OOCSIClient("sender");
+
+sender.connect("localhost", 4444);
+
+new OOCSIMessage(sender, "mychannel").data("mykey", "myvalue").send();
+````
