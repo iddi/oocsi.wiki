@@ -60,6 +60,40 @@ In this example, we "pin" the meesage to the channel `some_channel` until the ti
 Another interesting feature are channel filter and transformations. In short, you can subscribe to a channel and let the OOCSI server do some work for you: if you subscribe with a filter, only the messages on that channel that pass the filter condition will be sent to your client. If you use a transformation, you can let the OOCSI server automatically compute new values in the message, for instance, the mean value of an attribute over the last 10 messages or the min/max values of another attribute over the last 50 messages. You can also use more complex expressions and use filters in combination with transformations. More information on how to do this and the expression reference is [here](https://github.com/iddi/oocsi/wiki/Using-Filter-and-Transform). 
 
 
+#### Channel presence
+
+the more devices you want to design with, the more you need to know which devices are actually online at a given moment and can respond to messages or requests. Likewise, it can be important to know that a devices is not (anymore) subscribed to a channel. OOCSI has a special feature for these types of use-cases: channel presence. An OOCSI client can subscribe to __presence__ information for a specific channel. It will receive messages about devices subscribing and unsubscribing / leaving the channel. Also there is a regular ping being sent, so device information on a channel can be kept up-to-date. Subscribing to presence information works like this:
+
+````java
+oocsi.subscribe("presence(some_channel)", "presenceHandler");
+//...
+
+void presenceHandler(OOCSIEvent event) {
+	// do something with the presence event
+}
+````
+
+How do presence messages look like? Let's say a new client `webclient_1641637024636` subscribes to `testchannel`, the resulting presence message would be:
+
+````json
+{
+	"channel":"testchannel",
+	"join":"webclient_1641637024636"
+}
+````
+
+When the client unsubscribes from `testchannel` the presence message is:
+
+````json
+{
+	"channel":"testchannel",
+	"leave":"webclient_1641637024636"
+}
+````
+
+The channel attribute is always given and denotes the channel that presence tracking applies to. The second key provides the type of presence event and possibly indicates from which clients on the channel this event originats. We have seen the `join` and `leave` key above already. Other keys are `created` and `closed` (without clients names) that indicate that the channel was created (with the first subscriber) or closed (with the unsubscribe of the last subscriber). The `refresh` key with client name indicates that the client just pinged the server. This event will only raised once every 10 seconds at most. Finally, there is a `timeout` key that is generated when a client on the channel does not respond anymore to server pings.
+
+
 ### Tools
 
 If you can access the OOCSI server with a browser (just enter the server address into Firefox, Chrome, Edge, Safari or else), then you can make use of the serverhosted OOCSI tools by clicking on the "tools" link in the upper right corner. The currently available OOCSI tools are **animOOCSI**. an animation tool for OOCSI data, **OOCSImote**, a remote control for sending data from a web-based user interface to an OOCSI client, and the **dashboard** that allows for easy plotting of OOCSI data from a channel. 
@@ -137,6 +171,14 @@ The echo client receives messages and bounces them right back to the sender. Sen
 
 The HTTP web request client can make HTTP requests to websites for any client on the OOCSI network. This is useful for requesting updated information from a website and for communicating with web services via POST requests. Documentation for this client is TBD.
 
+
+#### Event, client, and connection channels
+
+Any OOCSI server supports three special channels that provide information __about__ the current data flowing through the OOCSI system. Let's go through them one by one. The first channel is `OOCSI_clients`; if a client subscribes to this channel, it will periodic updates on the current list of clients on leave the OOCSI network. If you just want information on connects and disconnects, you can use `OOCSI_connections`. If a client subscribes to this channel, the client will receive messages when clients connect to the server or disconnect from it. Finally, there is `OOCSI_events`, a channel that logs all messages inside the system. Note that only the sender and recipient of the message will be shown, message data is not provided in this channel, except for a count of message attributes and the size of the message. The latter properties can be used for message visualisation or analysis.
+
+If you are interested in more "meta" data about OOCSI devices, check out the [heyOOCSI](https://github.com/iddi/oocsi/wiki/heyOOCSI!) functionality.
+
+---
 
 ## How OOCSI works internally
 
