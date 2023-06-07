@@ -141,7 +141,8 @@ The time client sends time data to the channel `timechannel` every second. Speci
 ````json
 {
 	"datetime":"2022-01-06T18:14:20", // formatted date-time string, 24 hour time format
-	"s":20, // second
+	"dw":5, // day of week
+        "s":20, // second
 	"d":6, // day
 	"h":18, // hour
 	"y":2022, // year
